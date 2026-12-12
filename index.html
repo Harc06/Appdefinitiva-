@@ -1,10 +1,225 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>App definitiva</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>App definitiva</title>
+<meta name="claude:search" content="Prototipo visual de una app de administración para un negocio de calzado al mayoreo. Muestra las pantallas Hoy, Pedidos, Inventario, Clientes y Más, con barra de navegación inferior en el teléfono y menú lateral en la computadora. Incluye una hoja inferior para crear una nota de venta y una pantalla de acceso con Face ID. Es un panel de control tipo punto de venta, sin funcionamiento real.">
+<meta name="theme-color" content="#2a0f22">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon.svg">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="stylesheet" href="css/app.css">
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="shoe" viewBox="0 0 120 90">
+      <path d="M22 8h26c2 0 3 1 3 3v30c0 6 4 11 10 13l34 9c9 2 15 7 15 13v2H22c-6 0-10-4-10-10V18c0-6 4-10 10-10z" fill="currentColor"/>
+      <path d="M51 41c0 6 4 11 10 13l34 9c9 2 15 7 15 13v2H58c4-12-2-26-7-37z" fill="#000" opacity=".12"/>
+      <path d="M12 74h98v6c0 3-2 5-5 5H17c-3 0-5-2-5-5z" fill="#1b1316"/>
+      <path d="M14 78h14v8H14z" fill="#1b1316"/>
+      <path d="M24 12h4v58h-4z" fill="#fff" opacity=".22"/>
+    </symbol>
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9a1 1 0 0 1-1 1h-5v-6h-4v6H5a1 1 0 0 1-1-1z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+    <symbol id="i-orders" viewBox="0 0 24 24"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></symbol>
+    <symbol id="i-box" viewBox="0 0 24 24"><path d="M3 7l9-4 9 4v10l-9 4-9-4zM3 7l9 4 9-4M12 11v10" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+    <symbol id="i-people" viewBox="0 0 24 24"><circle cx="9" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M2 21c0-4 3-6 7-6s7 2 7 6M16 4a4 4 0 0 1 0 8M18 15c2.5.6 4 2.6 4 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-more" viewBox="0 0 24 24"><circle cx="5" cy="12" r="2" fill="currentColor"/><circle cx="12" cy="12" r="2" fill="currentColor"/><circle cx="19" cy="12" r="2" fill="currentColor"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-chev" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4zM10 21h4" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></symbol>
+    <symbol id="i-wa" viewBox="0 0 24 24"><path d="M4 20l1.3-4A8 8 0 1 1 8 18.8z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9 9c0 3 3 6 6 6l1-1.5-2-1-1 1c-1-.5-2-1.5-2.5-2.5l1-1-1-2z" fill="currentColor"/></symbol>
+    <symbol id="i-face" viewBox="0 0 24 24"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3M9 9v1M15 9v1M12 9v4h-1M9 16c2 1.3 4 1.3 6 0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+  </defs>
+</svg>
+
+<div class="app">
+  <aside class="side" aria-label="Navegación">
+    <div class="brand"><span class="logo">C</span><div><b>Calzado Carola</b><small>Mayoreo · León, Gto.</small></div></div>
+    <nav class="sidenav" id="sidenav"></nav>
+    <button class="btn primary wide" type="button" data-open="sheet"><svg><use href="#i-plus"/></svg>Nueva nota</button>
+  </aside>
+
+  <main class="main">
+    <!-- HOY -->
+    <section class="screen" id="hoy" aria-labelledby="t-hoy">
+      <header class="hero">
+        <div class="hero-top">
+          <div class="brand mobile-only"><span class="logo">C</span><b>Calzado Carola</b></div>
+          <button class="icon-btn on-dark" type="button" aria-label="Notificaciones"><svg><use href="#i-bell"/></svg><i class="dot"></i></button>
+        </div>
+        <p class="muted-light" id="hoy-fecha">Sábado 12 de diciembre</p>
+        <h1 id="t-hoy">Buenos días, Carola</h1>
+        <div class="hero-figure">
+          <div>
+            <span class="label">Vendido hoy</span>
+            <strong class="big">$18,640</strong>
+            <span class="delta">↑ 22% contra el sábado pasado</span>
+          </div>
+          <div class="hero-stats">
+            <div><b>54</b><span>pares</span></div>
+            <div><b>4</b><span>notas</span></div>
+            <div><b>$6,120</b><span>ganancia</span></div>
+          </div>
+        </div>
+        <p class="sync"><i class="live"></i>Actualizado hace 2 min</p>
+      </header>
+
+      <div class="content">
+        <div class="quick" id="quick"></div>
+
+        <div class="cols">
+          <article class="card">
+            <div class="card-h"><h2>Pedidos nuevos del catálogo</h2><a href="#pedidos" class="link">Ver todos</a></div>
+            <ul class="list" id="hoy-pedidos"></ul>
+          </article>
+
+          <article class="card">
+            <div class="card-h"><h2>Por agotarse</h2><span class="pill warn">Menos de 12 pares</span></div>
+            <ul class="list" id="hoy-bajos"></ul>
+          </article>
+        </div>
+
+        <article class="card collect">
+          <div>
+            <span class="label">Pendiente de cobro</span>
+            <strong class="mid">$42,380</strong>
+            <span class="muted">en 9 clientes · 3 con más de 30 días</span>
+          </div>
+          <div class="bar" aria-label="Antigüedad de saldos">
+            <span style="width:58%" class="b1"></span><span style="width:27%" class="b2"></span><span style="width:15%" class="b3"></span>
+          </div>
+          <div class="legend"><span><i class="b1"></i>0–15 días</span><span><i class="b2"></i>16–30</span><span><i class="b3"></i>+30</span></div>
+          <a href="#clientes" class="btn ghost">Ir a cobranza<svg><use href="#i-chev"/></svg></a>
+        </article>
+        <p class="sample">Datos de ejemplo. Este prototipo no está conectado a ninguna base.</p>
+      </div>
+    </section>
+
+    <!-- PEDIDOS -->
+    <section class="screen" id="pedidos" aria-labelledby="t-pedidos" hidden>
+      <header class="bar-top">
+        <h1 id="t-pedidos">Pedidos</h1>
+        <button class="icon-btn" type="button" aria-label="Buscar"><svg><use href="#i-search"/></svg></button>
+      </header>
+      <div class="content">
+        <div class="seg" role="tablist" aria-label="Estado">
+          <button role="tab" aria-selected="true" type="button">Pendientes <b>3</b></button>
+          <button role="tab" aria-selected="false" type="button">Apartados <b>5</b></button>
+          <button role="tab" aria-selected="false" type="button">Vendidos</button>
+        </div>
+        <ul class="list cards" id="lista-pedidos"></ul>
+      </div>
+    </section>
+
+    <!-- INVENTARIO -->
+    <section class="screen" id="inventario" aria-labelledby="t-inv" hidden>
+      <header class="bar-top">
+        <h1 id="t-inv">Inventario</h1>
+        <button class="btn soft" type="button">Conteo físico</button>
+      </header>
+      <div class="content">
+        <label class="search"><svg><use href="#i-search"/></svg><input id="inv-buscar" type="search" placeholder="Buscar modelo o color"></label>
+        <div class="chips scroll" id="inv-cats"></div>
+        <div class="summary">
+          <div><b>3,412</b><span>pares físicos</span></div>
+          <div><b>186</b><span>apartados</span></div>
+          <div><b>3,226</b><span>disponibles</span></div>
+        </div>
+        <div class="grid" id="inv-grid"></div>
+      </div>
+    </section>
+
+    <!-- CLIENTES -->
+    <section class="screen" id="clientes" aria-labelledby="t-cli" hidden>
+      <header class="bar-top">
+        <h1 id="t-cli">Clientes</h1>
+        <button class="icon-btn" type="button" aria-label="Agregar cliente"><svg><use href="#i-plus"/></svg></button>
+      </header>
+      <div class="content">
+        <label class="search"><svg><use href="#i-search"/></svg><input id="cli-buscar" type="search" placeholder="Nombre o teléfono"></label>
+        <div class="chips">
+          <button class="chip on" type="button">Todos</button>
+          <button class="chip" type="button">Con saldo</button>
+          <button class="chip" type="button">Precio especial</button>
+        </div>
+        <ul class="list cards" id="lista-clientes"></ul>
+      </div>
+    </section>
+
+    <!-- MÁS -->
+    <section class="screen" id="mas" aria-labelledby="t-mas" hidden>
+      <header class="bar-top"><h1 id="t-mas">Más</h1></header>
+      <div class="content">
+        <div class="menu" id="menu-mas"></div>
+      </div>
+    </section>
+
+    <!-- ACCESO -->
+    <section class="screen login" id="acceso" aria-labelledby="t-acc" hidden>
+      <div class="login-art" aria-hidden="true">
+        <svg class="s1"><use href="#shoe"/></svg>
+        <svg class="s2"><use href="#shoe"/></svg>
+        <svg class="s3"><use href="#shoe"/></svg>
+      </div>
+      <div class="login-box">
+        <span class="logo xl">C</span>
+        <h1 id="t-acc">Calzado Carola</h1>
+        <p>Tu negocio, en tu bolsillo.</p>
+        <button class="btn primary wide lg" type="button"><svg><use href="#i-face"/></svg>Entrar con Face ID</button>
+        <button class="btn link-btn" type="button">Usar otro dispositivo</button>
+        <a href="#hoy" class="btn ghost">Volver al prototipo</a>
+      </div>
+    </section>
+  </main>
+
+  <button class="fab" type="button" data-open="sheet" aria-label="Nueva nota"><svg><use href="#i-plus"/></svg></button>
+  <nav class="tabbar" id="tabbar" aria-label="Secciones"></nav>
+</div>
+
+<!-- HOJA NUEVA NOTA -->
+<dialog class="sheet" id="sheet" aria-labelledby="t-nota">
+  <div class="grab"></div>
+  <div class="sheet-h">
+    <h2 id="t-nota">Nueva nota</h2>
+    <button class="icon-btn" type="button" data-close aria-label="Cerrar"><svg><use href="#i-x"/></svg></button>
+  </div>
+  <div class="sheet-b">
+    <span class="label">Cliente</span>
+    <div class="picked"><span class="av">ML</span><div><b>Mariana López</b><small>Guadalajara · precio especial en 4 modelos</small></div><button class="link-btn" type="button">Cambiar</button></div>
+
+    <span class="label">Productos</span>
+    <ul class="lines" id="nota-lineas"></ul>
+    <button class="btn soft wide" type="button"><svg><use href="#i-plus"/></svg>Agregar modelo</button>
+
+    <span class="label">Extras</span>
+    <div class="chips">
+      <button class="chip on" type="button">Caja de embarque · $120</button>
+      <button class="chip" type="button">Envío Estafeta</button>
+      <button class="chip" type="button">Caja individual</button>
+    </div>
+
+    <span class="label">Forma de pago</span>
+    <div class="seg small">
+      <button aria-selected="false" type="button">Efectivo</button>
+      <button aria-selected="true" type="button">Transferencia</button>
+      <button aria-selected="false" type="button">A crédito</button>
+    </div>
+  </div>
+  <div class="sheet-f">
+    <div><small>30 pares · ganancia $3,540</small><strong>$12,540</strong></div>
+    <button class="btn primary lg" type="button" data-close>Revisar y guardar</button>
+  </div>
+</dialog>
+
+<script src="js/app.js"></script>
 </body>
 </html>
